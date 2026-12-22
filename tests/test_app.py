@@ -24,7 +24,7 @@ class DashboardTests(unittest.TestCase):
     def test_pages_and_scan_flows(self):
         a=self.at
         self.assertEqual(len(a.exception),0)
-        for page in ["Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Data & privacy","Safety guide","About","Overview"]:
+        for page in ["Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Multilingual AI","Data & privacy","Safety guide","About","Overview"]:
             a.sidebar.radio[0].set_value(page).run()
             self.assertEqual(len(a.exception),0,page)
         a.sidebar.radio[0].set_value("Message scanner").run()
@@ -46,5 +46,19 @@ class DashboardTests(unittest.TestCase):
         self.assertTrue(any(m.label=="Your session scans" and m.value=="2" for m in a.metric))
         a.sidebar.radio[0].set_value("Data & privacy").run()
         self.assertTrue(any(m.label=="Opt-in feedback records" and m.value=="1" for m in a.metric))
+
+    def test_multilingual_page_mock_model(self):
+        from scamshield import multilingual
+        # Model files are optional in CI. Test the prepared state with synthetic metrics.
+        metric={"accuracy":.8,"precision":.8,"recall":.8,"f1":.8,"roc_auc":.9,"confusion_matrix":[[8,2],[2,8]]}
+        meta={"dataset":{"train_rows":20},"metrics":{"MiniLM + Logistic Regression":{"test":metric},"TF-IDF + Logistic Regression":{"test":metric}}}
+        a=AppTest.from_file(str(Path(__file__).resolve().parents[1]/"app.py"),default_timeout=90)
+        with patch.object(multilingual,"study",return_value=meta),patch.object(multilingual,"encoder_ready",return_value=True),patch.object(multilingual,"predict_message",return_value=.85):
+            a.run()
+            a.sidebar.radio[0].set_value("Multilingual AI").run()
+            self.assertEqual(len(a.exception),0)
+            next(b for b in a.button if b.label=="Compare AI models").click().run()
+            self.assertEqual(len(a.exception),0)
+            self.assertTrue(any(m.label=="Multilingual model spam score" and m.value=="85.0%" for m in a.metric))
 
 if __name__=="__main__": unittest.main()

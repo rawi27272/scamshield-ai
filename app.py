@@ -16,6 +16,7 @@ from scamshield import storage
 from scamshield.media import extract_image, extract_pdf, analyze_extraction, MAX_UPLOAD_BYTES, MAX_PDF_PAGES
 from scamshield.avmedia import analyze_av, model_ready, model_dir
 from scamshield.url_ml import predict_url, study_metrics, directories
+from scamshield import multilingual
 
 ROOT = Path(__file__).resolve().parent
 PROFILE = tomllib.loads((ROOT/"profile.toml").read_text())["developer"]
@@ -119,7 +120,7 @@ def report_download(result,kind):
 
 with st.sidebar:
     st.markdown('<div class="brand">Scam<span>Shield</span> AI</div><div class="sub-brand">Digital safety research platform</div>',unsafe_allow_html=True)
-    page=st.radio("Navigate",["Overview","Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Data & privacy","Safety guide","About"],label_visibility="collapsed")
+    page=st.radio("Navigate",["Overview","Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Multilingual AI","Data & privacy","Safety guide","About"],label_visibility="collapsed")
     st.divider()
     st.caption("M.Tech AI & Data Science")
     st.caption("Version " + __version__ + " • Research prototype")
@@ -461,6 +462,72 @@ elif page=="Phishing research":
     st.write("Prasad & Chandra (2024), PhiUSIIL Phishing URL (Website), UCI Machine Learning Repository. CC BY 4.0.")
     st.link_button("View UCI benchmark","https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset")
     st.caption("Training data can contain malicious URLs. Do not open them. The URL model does not execute, fetch, or resolve any URL.")
+
+elif page=="Multilingual AI":
+    header("Deep learning research","Multilingual message screening","Compare the existing word-based baseline with a local Transformer that represents the meaning of a message as a 384-dimensional vector.")
+    st.warning("Experimental cross-lingual transfer: the classifier is trained and evaluated on English SMS spam/ham. Hindi and Hinglish are not independently validated. Neither model establishes fraud or safety.")
+    meta=multilingual.study()
+    ready=multilingual.encoder_ready() and meta is not None
+    if not ready:
+        st.info("The optional local encoder and classifier are not ready. Run prepare_multilingual.py, then train_multilingual.py from your project folder.")
+    else:
+        d=meta["dataset"]
+        tm=meta["metrics"]["MiniLM + Logistic Regression"]["test"]
+        cols=st.columns(4)
+        cols[0].metric("Training records",f'{d["train_rows"]:,}')
+        cols[1].metric("Embedding dimensions","384")
+        cols[2].metric("English test F1",fmt(tm["f1"]))
+        cols[3].metric("English test recall",fmt(tm["recall"]))
+        st.caption("Frozen multilingual MiniLM encoder • FP32 local CPU inference • trained logistic-regression head")
+    example={"English":"Please verify your account by sharing your OTP.","Hindi":"आपका खाता बंद हो गया है। तुरंत अपना ओटीपी भेजें।","Hinglish":"Aapka account block ho gaya hai. Jaldi OTP bhejo.","Ordinary message":"Kal library mein milte hain."}
+    selected=st.selectbox("Sample language",list(example),key="multi_example")
+    if st.session_state.get("multi_previous")!=selected:
+        st.session_state["multi_message"]=example[selected]
+        st.session_state["multi_previous"]=selected
+        st.session_state.pop("multi_result",None)
+    with st.form("multi_scan"):
+        msg=st.text_area("Message (do not include private information)",key="multi_message",height=140,max_chars=MAX_LENGTH)
+        run=st.form_submit_button("Compare AI models",type="primary",disabled=not ready)
+    if run:
+        st.session_state.pop("multi_result",None)
+        try:
+            with st.spinner("Generating local semantic embedding…"):
+                score=multilingual.predict_message(msg)
+                baseline=analyze_message(msg)
+            if score is None:st.warning("Local model is not ready.")
+            else:st.session_state["multi_result"]=(score,baseline)
+        except Exception:
+            st.error("Multilingual model could not run. Check the local model files and verify the training command.")
+    if "multi_result" in st.session_state:
+        score,baseline=st.session_state["multi_result"]
+        with st.container(border=True):
+            a,b=st.columns(2)
+            a.metric("Multilingual model spam score",fmt(score))
+            b.metric("Existing English model spam score",fmt(baseline["score"]))
+            st.caption("Scores come from different classifiers and are not calibrated probabilities of fraud. These scores are not averaged.")
+            st.write("**Model threshold:** "+("Above experimental spam threshold" if score>=.5 else "Below experimental spam threshold"))
+            if baseline["signals"]:
+                st.write("**Warning signs:**")
+                for signal in baseline["signals"]:st.write("• "+signal)
+            else:st.write("No configured warning patterns found. This does not establish safety.")
+            st.info("Review independently; do not send passwords, OTPs or money on the basis of this output.")
+    if ready:
+        st.subheader("English benchmark • held-out test")
+        rows=[]
+        for name,results in meta["metrics"].items():
+            rows.append({"Model":name,**{k:results["test"][k] for k in ("accuracy","precision","recall","f1","roc_auc")}})
+        df=pd.DataFrame(rows)
+        st.dataframe(df,hide_index=True,width="stretch")
+        long=df.melt(id_vars="Model",value_vars=["precision","recall","f1"],var_name="Metric",value_name="Score")
+        st.plotly_chart(chart_layout(px.bar(long,x="Metric",y="Score",color="Model",barmode="group",range_y=[0,1],height=310)),width="stretch")
+        st.caption("Same normalized UCI data, same stratified split and fixed 0.5 threshold for both models. The semantic model is not guaranteed to beat the baseline.")
+        with st.expander("Confusion matrices and research metadata"):
+            for name,results in meta["metrics"].items():
+                st.write(name)
+                st.dataframe(pd.DataFrame(results["test"]["confusion_matrix"],index=["Actual ham","Actual spam"],columns=["Predicted ham","Predicted spam"]),width="stretch")
+            st.json({k:v for k,v in meta.items() if k not in ("weights","intercept")})
+        st.download_button("Download evaluation JSON",json.dumps({k:v for k,v in meta.items() if k not in ("weights","intercept")},indent=2),"multilingual-evaluation.json",mime="application/json")
+    st.caption("Model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2. Local inference; no user message is uploaded to an external model API or saved in the feedback database by this page.")
 
 elif page=="Data & privacy":
     header("Responsible AI","Data and privacy","Transparent, consent-based research data collection.")

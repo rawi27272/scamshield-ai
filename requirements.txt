@@ -10,3 +10,5 @@ psycopg[binary]>=3.2,<4
 -r requirements-av.txt
 
 -r requirements-research.txt
+
+-r requirements-multilingual.txt
