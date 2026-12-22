@@ -1,0 +1,267 @@
+{
+  "dataset": {
+    "raw_rows": 235795,
+    "usable_rows": 235366,
+    "invalid_urls": 4,
+    "removed_rows": 429,
+    "phishing": 100516,
+    "legitimate": 134850
+  },
+  "source": "Prasad & Chandra (2024), PhiUSIIL Phishing URL (Website), UCI ML Repository, DOI 10.1016/j.cose.2023.103545, CC BY 4.0",
+  "dataset_sha256": "a236549cd369cd80bd478ff8e1779cbf44c58d5c3f79f7a51a1adbed7d06d1c6",
+  "split": {
+    "strategy": "Registered-domain grouped 70/15/15 (group proportions, not exact row proportions)",
+    "seed": 42,
+    "train": {
+      "rows": 166369,
+      "domains": 138395,
+      "phishing": 72119,
+      "legitimate": 94250
+    },
+    "validation": {
+      "rows": 34119,
+      "domains": 29656,
+      "phishing": 13832,
+      "legitimate": 20287
+    },
+    "test": {
+      "rows": 34878,
+      "domains": 29657,
+      "phishing": 14565,
+      "legitimate": 20313
+    }
+  },
+  "models": {
+    "Logistic Regression": {
+      "threshold": 0.4085956685375057,
+      "validation": {
+        "accuracy": 0.99366921656555,
+        "precision": 0.9967167663796878,
+        "recall": 0.9876373626373627,
+        "f1": 0.9921562931222311,
+        "roc_auc": 0.9973657101706761,
+        "average_precision": 0.9979421433914621,
+        "confusion_matrix": [
+          [
+            20242,
+            45
+          ],
+          [
+            171,
+            13661
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9939503411892884,
+        "precision": 0.9978496115427303,
+        "recall": 0.9876416065911432,
+        "f1": 0.9927193678617025,
+        "roc_auc": 0.9980143994004977,
+        "average_precision": 0.998422680291553,
+        "confusion_matrix": [
+          [
+            20282,
+            31
+          ],
+          [
+            180,
+            14385
+          ]
+        ]
+      }
+    },
+    "Histogram Gradient Boosting": {
+      "threshold": 0.32734680449815845,
+      "validation": {
+        "accuracy": 0.9973621735689792,
+        "precision": 0.9995637632688672,
+        "recall": 0.9939271255060729,
+        "f1": 0.9967374755310665,
+        "roc_auc": 0.9983915528761462,
+        "average_precision": 0.9986603528426968,
+        "confusion_matrix": [
+          [
+            20281,
+            6
+          ],
+          [
+            84,
+            13748
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9971328631228855,
+        "precision": 0.9992406985573272,
+        "recall": 0.9938894610367319,
+        "f1": 0.996557896186149,
+        "roc_auc": 0.9981692080221567,
+        "average_precision": 0.9986114330990232,
+        "confusion_matrix": [
+          [
+            20302,
+            11
+          ],
+          [
+            89,
+            14476
+          ]
+        ]
+      }
+    }
+  },
+  "selected_model": "Histogram Gradient Boosting",
+  "threshold": 0.32734680449815845,
+  "feature_names": [
+    "url_length",
+    "host_length",
+    "path_length",
+    "query_length",
+    "fragment_length",
+    "host_dots",
+    "host_hyphens",
+    "host_digits",
+    "url_digits",
+    "url_special_chars",
+    "path_segments",
+    "query_parameters",
+    "percent_encoded",
+    "at_sign",
+    "https",
+    "has_ip_host",
+    "has_punycode",
+    "subdomain_count",
+    "domain_length",
+    "suffix_length",
+    "host_entropy",
+    "url_entropy",
+    "keyword_count",
+    "shortener",
+    "embedded_credentials",
+    "host_nonascii",
+    "file_extension",
+    "host_digit_ratio",
+    "url_digit_ratio"
+  ],
+  "feature_importance": [
+    {
+      "feature": "https",
+      "importance": 0.1834923457724898
+    },
+    {
+      "feature": "path_length",
+      "importance": 0.12484215085189143
+    },
+    {
+      "feature": "domain_length",
+      "importance": 0.0023523675340744177
+    },
+    {
+      "feature": "subdomain_count",
+      "importance": 0.002228885167240069
+    },
+    {
+      "feature": "url_length",
+      "importance": 0.0008109287073390647
+    },
+    {
+      "feature": "host_entropy",
+      "importance": 0.0005599092529675054
+    },
+    {
+      "feature": "suffix_length",
+      "importance": 0.0003843577586184477
+    },
+    {
+      "feature": "host_dots",
+      "importance": 2.1036268600727048e-05
+    },
+    {
+      "feature": "has_punycode",
+      "importance": 1.5787343073725424e-05
+    },
+    {
+      "feature": "host_digit_ratio",
+      "importance": 1.2321300264850343e-05
+    },
+    {
+      "feature": "embedded_credentials",
+      "importance": 0.0
+    },
+    {
+      "feature": "file_extension",
+      "importance": 0.0
+    },
+    {
+      "feature": "host_nonascii",
+      "importance": 0.0
+    },
+    {
+      "feature": "query_length",
+      "importance": 0.0
+    },
+    {
+      "feature": "fragment_length",
+      "importance": 0.0
+    },
+    {
+      "feature": "path_segments",
+      "importance": 0.0
+    },
+    {
+      "feature": "shortener",
+      "importance": 0.0
+    },
+    {
+      "feature": "query_parameters",
+      "importance": 0.0
+    },
+    {
+      "feature": "has_ip_host",
+      "importance": 0.0
+    },
+    {
+      "feature": "at_sign",
+      "importance": 0.0
+    },
+    {
+      "feature": "percent_encoded",
+      "importance": 0.0
+    },
+    {
+      "feature": "keyword_count",
+      "importance": -2.8379883905860215e-05
+    },
+    {
+      "feature": "host_length",
+      "importance": -3.070718634579084e-05
+    },
+    {
+      "feature": "host_hyphens",
+      "importance": -6.230498790366079e-05
+    },
+    {
+      "feature": "url_digit_ratio",
+      "importance": -0.00011475069871730303
+    },
+    {
+      "feature": "url_special_chars",
+      "importance": -0.00020071099909102497
+    },
+    {
+      "feature": "url_entropy",
+      "importance": -0.00030725910744261453
+    },
+    {
+      "feature": "host_digits",
+      "importance": -0.00037993707860561887
+    },
+    {
+      "feature": "url_digits",
+      "importance": -0.0004691467211862532
+    }
+  ],
+  "model_sha256": "98c6811c3f1c6621a6c6801bc06b1aaee3f3cba43c459a810f3e3e105c0ca0ff",
+  "elapsed_seconds": 21.48
+}

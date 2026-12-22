@@ -16,9 +16,10 @@ from scamshield import storage
 from scamshield.media import extract_image, extract_pdf, analyze_extraction, MAX_UPLOAD_BYTES, MAX_PDF_PAGES
 from scamshield.avmedia import analyze_av, model_ready, model_dir
 from scamshield.url_ml import predict_url, study_metrics, directories
-from scamshield import multilingual
+from scamshield import multilingual, rag
 
 ROOT = Path(__file__).resolve().parent
+HOSTED = os.environ.get("SCAMSHIELD_HOSTED") == "1"
 PROFILE = tomllib.loads((ROOT/"profile.toml").read_text())["developer"]
 
 # Streamlit secrets are optional; never committed to source.
@@ -33,6 +34,9 @@ try:
         COLLECTION_ENABLED = str(st.secrets["SCAMSHIELD_COLLECT"]).lower() == "true"
 except Exception:
     pass
+if HOSTED:
+    COLLECTION_ENABLED = False
+    storage.DATABASE_URL = ""
 st.set_page_config(page_title="ScamShield AI",page_icon="🛡️",layout="wide",initial_sidebar_state="expanded")
 
 st.markdown("""
@@ -120,17 +124,20 @@ def report_download(result,kind):
 
 with st.sidebar:
     st.markdown('<div class="brand">Scam<span>Shield</span> AI</div><div class="sub-brand">Digital safety research platform</div>',unsafe_allow_html=True)
-    page=st.radio("Navigate",["Overview","Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Multilingual AI","Data & privacy","Safety guide","About"],label_visibility="collapsed")
+    page=st.radio("Navigate",["Overview","Message scanner","Image & PDF scanner","Audio & video scanner","Link checker","Research lab","Phishing research","Multilingual AI","AI safety assistant","Data & privacy","Safety guide","About"],label_visibility="collapsed")
     st.divider()
     st.caption("M.Tech AI & Data Science")
     st.caption("Version " + __version__ + " • Research prototype")
     st.caption("No paid AI API • No live URL requests")
 
+if HOSTED:
+    st.info("Public research demo • Use fictional or non-sensitive samples only. Feedback storage is disabled. Full Transformer inference and live Qwen generation remain available on the developer’s local installation.")
+
 if "session_scans" not in st.session_state:
     st.session_state.session_scans=[]
 
 if page=="Overview":
-    header("Digital safety • AI research","Know the warning signs before you act.","Screen suspicious messages, screenshots, PDFs, audio, video and web addresses, understand model evidence, and contribute optional feedback for scam-detection research.")
+    header("Digital safety • AI research","Know the warning signs before you act.","Screen suspicious messages, screenshots, PDFs, audio, video and web addresses, understand model evidence, and review research results and safety guidance.")
     info=bundle()
     m=info["metrics"]["Logistic regression"]
     d=info["dataset"]
@@ -279,6 +286,16 @@ elif page=="Audio & video scanner":
     st.caption("Only upload non-sensitive clips you have permission to share. Local inference uses the app computer, not a speech API. Hosted instances receive the file on their server. Raw files and transcripts are excluded from research feedback storage.")
     if model_ready():
         st.success("Local speech model is available.")
+    elif HOSTED:
+        st.info("The free host downloads the verified public Whisper tiny model on demand (about 75 MB). It may need preparation again after a restart. Short clips work best; shared CPU and memory can limit processing.")
+        if st.button("Prepare speech model",type="secondary"):
+            try:
+                from scamshield.cloud_support import prepare_speech
+                with st.spinner("Downloading and checking public speech model files…"):
+                    prepare_speech()
+                st.rerun()
+            except Exception:
+                st.error("Speech model preparation failed on this host. Try later or use the local application.")
     else:
         st.info("Speech model not yet prepared. Run prepare_whisper.py in the project environment. Model folder: "+str(model_dir()))
     kind=st.radio("Media type",["Audio","Video"],horizontal=True)
@@ -286,7 +303,7 @@ elif page=="Audio & video scanner":
     upload=st.file_uploader("Upload a short clip (maximum 25 MB)",type=files,key="av_upload_"+kind)
     frames=st.checkbox("OCR sampled video frames",value=True) if kind=="Video" else False
     st.caption("Speech analysis is limited to the first 60 seconds. Video OCR samples up to three frames in the first 15 seconds, not all video content.")
-    if st.button("Analyze media",type="primary",width="stretch"):
+    if st.button("Analyze media",type="primary",width="stretch",disabled=HOSTED and not model_ready()):
         st.session_state.pop("last_av_result",None)
         if upload is None:
             st.warning("Choose a media file first.")
@@ -467,10 +484,12 @@ elif page=="Multilingual AI":
     header("Deep learning research","Multilingual message screening","Compare the existing word-based baseline with a local Transformer that represents the meaning of a message as a 384-dimensional vector.")
     st.warning("Experimental cross-lingual transfer: the classifier is trained and evaluated on English SMS spam/ham. Hindi and Hinglish are not independently validated. Neither model establishes fraud or safety.")
     meta=multilingual.study()
-    ready=multilingual.encoder_ready() and meta is not None
-    if not ready:
+    ready=not HOSTED and multilingual.encoder_ready() and meta is not None
+    if HOSTED:
+        st.info("Live multilingual Transformer inference runs on the developer’s laptop. Below are the actual saved English SMS benchmark results from that training run; use Message scanner for live lightweight inference.")
+    elif not ready:
         st.info("The optional local encoder and classifier are not ready. Run prepare_multilingual.py, then train_multilingual.py from your project folder.")
-    else:
+    if meta is not None:
         d=meta["dataset"]
         tm=meta["metrics"]["MiniLM + Logistic Regression"]["test"]
         cols=st.columns(4)
@@ -511,7 +530,7 @@ elif page=="Multilingual AI":
                 for signal in baseline["signals"]:st.write("• "+signal)
             else:st.write("No configured warning patterns found. This does not establish safety.")
             st.info("Review independently; do not send passwords, OTPs or money on the basis of this output.")
-    if ready:
+    if meta is not None:
         st.subheader("English benchmark • held-out test")
         rows=[]
         for name,results in meta["metrics"].items():
@@ -527,7 +546,141 @@ elif page=="Multilingual AI":
                 st.dataframe(pd.DataFrame(results["test"]["confusion_matrix"],index=["Actual ham","Actual spam"],columns=["Predicted ham","Predicted spam"]),width="stretch")
             st.json({k:v for k,v in meta.items() if k not in ("weights","intercept")})
         st.download_button("Download evaluation JSON",json.dumps({k:v for k,v in meta.items() if k not in ("weights","intercept")},indent=2),"multilingual-evaluation.json",mime="application/json")
-    st.caption("Model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2. Local inference; no user message is uploaded to an external model API or saved in the feedback database by this page.")
+    st.caption("Model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2. Live encoder inference requires the local installation; the research chart uses saved metrics.")
+
+elif page=="AI safety assistant":
+    header("Generative AI • RAG","Ask ScamShield AI","Find source-cited digital safety guidance, with optional responses synthesized by a local language model.")
+    st.info("**Suspected financial fraud in India?** Contact your bank through its verified channel without delay, call **1930**, and use the [National Cyber Crime Reporting Portal](https://www.cybercrime.gov.in/). Do not wait for an AI response.")
+    try:
+        docs,kb_hash,_,_=rag.build_index()
+    except Exception:
+        docs=[];kb_hash=None
+        st.error("The curated knowledge base could not be loaded. Check the project files.")
+    cols=st.columns(3)
+    cols[0].metric("Curated guidance records",len(docs))
+    cols[1].metric("Supported answer languages","3")
+    cols[2].metric("Local GenAI","Local only" if HOSTED else ("Enabled" if rag.allow_local_generation() else "Optional"))
+    assistant_tab, research_tab, kb_tab=st.tabs(["Ask the assistant","Retrieval research","Knowledge base"])
+    with assistant_tab:
+        st.caption("This assistant is educational. Do not include passwords, OTPs, card details, personal identity numbers or evidence containing private information. Your question is not entered into the research database.")
+        examples={"Ask your own question":"","Suspicious bank call":"Someone claims my bank account is blocked and asks for my OTP.","UPI refund":"Refund lene ke liye QR scan karu aur UPI PIN daalu?","Hindi job offer":"घर बैठे नौकरी के लिए भर्ती शुल्क माँगा गया।","Digital arrest":"Police ban kar video call me digital arrest ki dhamki de rahe hain.","Money deducted":"Mere account se paise kat gaye, complaint kaha karu?"}
+        example=st.selectbox("Try a fictional scenario",list(examples),key="rag_example")
+        if st.session_state.get("rag_example_previous")!=example:
+            st.session_state["rag_question"]=examples[example]
+            st.session_state["rag_example_previous"]=example
+            st.session_state.pop("rag_answer",None)
+        with st.form("rag_query"):
+            question=st.text_area("Ask about a suspicious situation",height=120,max_chars=rag.MAX_QUERY,key="rag_question")
+            left,right=st.columns(2)
+            language=left.selectbox("Answer language",list(rag.LANGUAGES),key="rag_lang")
+            semantic=right.checkbox("Use semantic MiniLM retrieval",value=False,disabled=HOSTED,help="Optional existing multilingual encoder; slower on CPU.")
+            use_llm=st.checkbox("Generate a local AI explanation (Qwen2.5)",value=rag.allow_local_generation(),disabled=not rag.allow_local_generation())
+            if HOSTED:st.caption("This hosted demo retrieves source-cited guidance without calling a language model. Live Qwen generation is available on the local version.")
+            elif not rag.allow_local_generation():st.caption("Retrieval works now. Local GenAI is available only after installing the local model and explicitly enabling it on the server.")
+            run=st.form_submit_button("Get safety guidance",type="primary",width="stretch",disabled=not docs)
+        if run:
+            st.session_state.pop("rag_answer",None)
+            try:
+                with st.spinner("Finding relevant official guidance…"):
+                    try:res=rag.retrieve(question,language,semantic=semantic)
+                    except Exception:
+                        if not semantic:raise
+                        st.warning("Semantic encoder unavailable; using lightweight retrieval.")
+                        res=rag.retrieve(question,language,semantic=False)
+                generated=None;warning=None
+                # Prioritize source evidence for urgency, rather than waiting for a local LLM.
+                if use_llm and res["hits"] and not res["urgent"]:
+                    try:
+                        with st.spinner("Generating a local, source-cited explanation…"):
+                            generated=rag.generate_local(res)
+                    except Exception:
+                        warning="Local model did not produce a validated cited response. Showing retrieved official guidance instead."
+                elif use_llm and res["urgent"]:
+                    warning="Potential financial loss detected. The assistant prioritizes immediate verified reporting guidance."
+                # Do not retain the question in result metadata or in downloadable reports.
+                st.session_state["rag_answer"]={**{k:v for k,v in res.items() if k!="query"},"generated":generated,"warning":warning}
+            except ValueError as exc:st.error(str(exc))
+            except Exception:st.error("Guidance could not be retrieved. Try a shorter question or choose an example.")
+        if "rag_answer" in st.session_state:
+            r=st.session_state.rag_answer
+            st.subheader("Guidance")
+            if r["urgent"]:
+                st.error("Possible financial loss: contact your bank through a verified channel and the official 1930 helpline promptly.")
+            if r["warning"]:st.warning(r["warning"])
+            if not r["hits"]:
+                st.info("No sufficiently relevant digital-safety guidance was found in the curated knowledge base. Rephrase the question or consult an official source directly.")
+            else:
+                if r["generated"]:
+                    with st.container(border=True):
+                        st.subheader("Local AI explanation")
+                        st.caption("Experimental synthesis — source IDs checked, factual support not automatically guaranteed. Verify against the official guidance below.")
+                        for claim in r["generated"]["claims"]:
+                            st.text(claim["text"])
+                            st.caption("Sources: "+", ".join(claim["source_ids"]))
+                        st.caption(f'{r["generated"]["model"]} · {r["generated"]["elapsed_seconds"]} seconds · Local generation')
+                st.subheader("Retrieved official guidance")
+                st.caption(r["method"]+" · relevance scores are text similarities, not scam probabilities.")
+                for hit in r["hits"]:
+                    with st.container(border=True):
+                        a,b=st.columns([3,1])
+                        a.markdown(f'**{hit["title"]}**')
+                        b.caption(hit["id"])
+                        st.write(hit["text"])
+                        st.caption(f'{hit["publisher"]} • {hit["source"]} • reviewed {hit["verified_date"]}')
+                        st.link_button("Open official source",hit["url"])
+                packet={"version":__version__,"mode":"local_genai_with_rag" if r["generated"] else "retrieval_only","language":r["language"],"method":r["method"],"kb_sha256":r["kb_sha256"],
+                        "sources":[{k:d[k] for k in ("id","publisher","source","url","text","verified_date")} for d in r["hits"]],
+                        "generated_explanation":r["generated"],"limitations":"Educational source summary; no safety or fraud verdict. Review generated content; source membership is not fact verification. Raw question excluded."}
+                st.download_button("Download safety guidance report",json.dumps(packet,ensure_ascii=False,indent=2),"scamshield-ai-guidance.json",mime="application/json")
+    with research_tab:
+        if HOSTED:
+            with st.expander("Recorded local GenAI demonstration"):
+                st.caption("Actual developer-reported local run of verify_rag.py --live, 22 December 2026; recorded output, not live generation.")
+                st.write("Scenario: suspicious QR-code cashback request.")
+                st.text("Do not scan a QR code and enter a PIN to receive cashback or payment from an unknown person.")
+                st.caption("Qwen2.5:1.5b-instruct • 136.47 seconds • cited source ID: upi_qr")
+                st.caption("Structural citation check passed. Human factual review is still required.")
+                for doc in docs:
+                    if doc["id"] == "upi_qr":
+                        st.link_button("View cited official source",doc["url"])
+        st.subheader("Retrieval evaluation")
+        st.caption("33 authored demonstration questions, including unrelated queries. This is a development check, not representative real-user accuracy or a measure of generated-answer quality.")
+        if st.button("Evaluate lexical retrieval",key="rag_eval"):
+            from evaluate_rag import evaluate
+            st.session_state["rag_evaluation"]=evaluate()
+        result=st.session_state.get("rag_evaluation")
+        if not result:
+            try:
+                saved=json.loads((ROOT/("cloud_assets" if HOSTED else "runtime")/"rag_eval_lexical.json").read_text(encoding="utf-8"))
+                if saved.get("kb_sha256")==kb_hash:result=saved
+            except (OSError,ValueError):pass
+        if result:
+            o=result["overall"]
+            c=st.columns(3);c[0].metric("Hit rate @3",fmt(o["hit_rate_at_3"]));c[1].metric("Top-1 retrieval",fmt(o["top1_accuracy"]));c[2].metric("Out-of-scope abstention",fmt(o["out_of_scope_abstention"]))
+            rows=[{"Language":lang,"Hit rate @3":v["hit_rate_at_3"],"Top-1 retrieval":v["top1_accuracy"],"Abstention":v["out_of_scope_abstention"]} for lang,v in result["by_language"].items()]
+            frame=pd.DataFrame(rows);st.dataframe(frame,hide_index=True,width="stretch")
+            chart=frame.melt(id_vars="Language",var_name="Metric",value_name="Score")
+            st.plotly_chart(chart_layout(px.bar(chart,x="Language",y="Score",color="Metric",barmode="group",range_y=[0,1],height=300)),width="stretch")
+            st.download_button("Download retrieval evaluation",json.dumps(result,indent=2),"rag-retrieval-evaluation.json",mime="application/json")
+        st.caption("Assess generated replies separately with human-reviewed citation entailment, prevention usefulness and hallucination checks. Structural citation validation does not prove an answer is correct.")
+    with kb_tab:
+        st.subheader("Curated source library")
+        st.caption("Locally indexed paraphrases of official public guidance. No user text enters the SQLite knowledge base. Sources are a dated snapshot, not live monitoring.")
+        for d in docs:
+            with st.expander(d["title"]+" · "+d["publisher"]):
+                st.write(d["content"]["English"])
+                st.caption(d["source"]+" • reviewed "+d["verified_date"])
+                st.link_button("View primary source",d["url"])
+
+elif page=="Data & privacy" and HOSTED:
+    header("Responsible AI","Data and privacy","Public research demonstration; visitor feedback storage is disabled.")
+    a,b,c=st.columns(3)
+    a.metric("Feedback collection","Off")
+    b.metric("Visitor research database","Disabled")
+    c.metric("Raw inputs saved by app","No")
+    st.warning("Do not upload private or confidential information. Inputs are processed in memory on the hosting service, which may separately retain request/network logs. Use non-sensitive fictional samples.")
+    st.write("Session results are available during your visit. The local application includes optional consent-based structured feedback storage. The public demonstration does not collect this data.")
+    st.write("Only public-dataset model artifacts and aggregate research results are deployed. Local research databases and user submissions are not uploaded.")
 
 elif page=="Data & privacy":
     header("Responsible AI","Data and privacy","Transparent, consent-based research data collection.")
@@ -565,6 +718,8 @@ elif page=="About":
         st.write(PROFILE["education"])
         st.write(PROFILE["postgraduate"])
         st.write(PROFILE["bio"])
+        if HOSTED and not PROFILE.get("github"):
+            PROFILE["github"] = "https://github.com/rawi27272"
         links=[(label,PROFILE[field]) for label,field in [("LinkedIn","linkedin"),("Instagram","instagram"),("Facebook","facebook"),("GitHub","github")] if PROFILE.get(field,"").startswith("https://")]
         if links:
             cols=st.columns(len(links))

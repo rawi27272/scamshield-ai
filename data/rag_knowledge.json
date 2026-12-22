@@ -1,0 +1,184 @@
+[
+  {
+    "id": "otp",
+    "title": "OTP, card details and account verification",
+    "publisher": "RBI",
+    "source": "BE(A)WARE booklet, printed page 20",
+    "url": "https://rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=23",
+    "verified_date": "2026-12-22",
+    "tags": "otp one time password cvv password pin kyc bank account verification loan block share code passcode credentials ओटीपी पासवर्ड पिन बैंक खाता केवाईसी भेजो bhejo batao account band loan",
+    "content": {
+      "English": "Keep verification codes, card security details and banking passwords private, including when a caller claims to represent your bank. If a code arrives unexpectedly, contact the provider through its independently verified website or branch. Do not provide the code to the caller.",
+      "Hindi": "ओटीपी, कार्ड की सुरक्षा जानकारी और बैंकिंग पासवर्ड किसी कॉल करने वाले को न दें, भले वह बैंक कर्मचारी होने का दावा करे। अनचाहा कोड आए तो सत्यापित बैंक वेबसाइट या शाखा से संपर्क करें।",
+      "Hinglish": "OTP, CVV aur banking password kisi caller ko mat do, chahe woh bank employee hone ka claim kare. Agar unexpected OTP aaye, official bank website ya branch ke through verify karo."
+    }
+  },
+  {
+    "id": "phishing",
+    "title": "Suspicious links and lookalike websites",
+    "publisher": "RBI",
+    "source": "BE(A)WARE booklet, printed page 3",
+    "url": "https://rbi.org.in/commonman/Upload/english/Content/PDFs/English%20BEAWARE.pdf#page=6",
+    "verified_date": "2026-12-22",
+    "tags": "phishing suspicious url link fake website login domain counterfeit link verification message sms click वेबसाइट लिंक नकली फिशिंग पासवर्ड संदिग्ध nakli website link kholu click karu",
+    "content": {
+      "English": "A copied bank or shopping website can capture login details. Do not follow unverified links from messages or enter credentials on them. Instead, find the organization through a known official address or its verified app. A familiar-looking page is not proof of authenticity.",
+      "Hindi": "नकली बैंक या खरीदारी वेबसाइट लॉगिन जानकारी चुरा सकती है। अनजान संदेश के लिंक पर न जाएँ और वहाँ अपनी जानकारी न भरें। संस्था की सत्यापित वेबसाइट या ऐप अलग से खोलें। दिखने में असली जैसा पेज सुरक्षित होने का प्रमाण नहीं है।",
+      "Hinglish": "Fake website asli jaisi lag sakti hai. Unknown SMS ya chat link open karke login details enter mat karo. Organization ki verified site ya official app khud open karo. Sirf page ka look safety ka proof nahi hai."
+    }
+  },
+  {
+    "id": "upi_qr",
+    "title": "QR codes and cashback traps",
+    "publisher": "NPCI",
+    "source": "Fraud Awareness — fake cashback links",
+    "url": "https://www.npci.org.in/fraud-awareness",
+    "verified_date": "2026-12-22",
+    "tags": "upi qr code scan collect request cashback reward receive money payment refund pay pin scanner क्यूआर कोड स्कैन पैसे प्राप्त कैशबैक रिफंड paise lene receive karne scan karo",
+    "content": {
+      "English": "Scanning a payment QR code and authorizing it with a UPI PIN can send money from your account. Do not follow an unknown person's instructions to scan and enter a PIN to receive a refund, cashback or payment. Verify the transaction direction inside the official UPI app.",
+      "Hindi": "भुगतान के क्यूआर कोड को स्कैन करके यूपीआई पिन डालने से आपके खाते से पैसे जा सकते हैं। रिफंड या पैसे प्राप्त करने के नाम पर किसी अजनबी के कहने से स्कैन करके पिन न डालें। आधिकारिक यूपीआई ऐप में भुगतान की दिशा जाँचें।",
+      "Hinglish": "Refund, cashback ya payment receive karne ke bahane unknown QR scan karke UPI PIN mat daalo. Payment QR authorize karne se aapke account se paise ja sakte hain. Official UPI app mein check karo ki paisa ja raha hai ya aa raha hai."
+    }
+  },
+  {
+    "id": "upi_pin",
+    "title": "UPI PIN protection",
+    "publisher": "NPCI",
+    "source": "UPI frequently asked questions",
+    "url": "https://www.npci.org.in/what-we-do/upi/faqs",
+    "verified_date": "2026-12-22",
+    "tags": "upi pin passcode bhim payment authorise authorization transaction debit security customer care यूपीआई पिन भुगतान पिन kisi ko pin batana bank support",
+    "content": {
+      "English": "A UPI PIN authorizes transactions from your bank account. Protect it and never disclose it to another person, including someone pretending to provide bank support. Use the official app to review the request before confirming any transaction.",
+      "Hindi": "यूपीआई पिन बैंक खाते के लेनदेन को अधिकृत करता है। इसे गोपनीय रखें और बैंक सहायता देने का दावा करने वाले व्यक्ति को भी न बताएँ। पुष्टि से पहले आधिकारिक ऐप में अनुरोध जाँचें।",
+      "Hinglish": "UPI PIN transaction authorize karta hai. Isko customer care banne wale caller samet kisi ko mat batao. Confirm karne se pehle official app mein transaction details dekho."
+    }
+  },
+  {
+    "id": "job",
+    "title": "Fake recruitment and paid task offers",
+    "publisher": "CERT-In",
+    "source": "Digital Safety Compass Handbook, page 10",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=10",
+    "verified_date": "2026-12-22",
+    "tags": "job offer recruiter recruitment fee registration work from home part time task commission salary interview employer telegram नौकरी जॉब भर्ती शुल्क रोजगार घर बैठे कमीशन ghar baithe kam naukri joining fee",
+    "content": {
+      "English": "Treat unexpected high-paying jobs, rushed recruitment and demands for money to unlock work as warning signs. Check the employer on independently verified recruitment channels. Avoid advance fees and sharing financial or identity details with an unverified recruiter.",
+      "Hindi": "अचानक अधिक कमाई वाली नौकरी, बिना उचित चयन प्रक्रिया और काम शुरू करने के लिए फीस माँगना चेतावनी है। नियोक्ता को उसके सत्यापित भर्ती माध्यम से जाँचें। अनधिकृत भर्ती करने वाले को अग्रिम फीस या निजी जानकारी न दें।",
+      "Hinglish": "Ghar baithe high salary, bina interview jaldi joining aur task unlock karne ke liye fee warning signs hain. Company ke official recruitment channel par verify karo. Unverified recruiter ko advance money ya personal details mat do."
+    }
+  },
+  {
+    "id": "digital_arrest",
+    "title": "Impersonation and digital arrest threats",
+    "publisher": "CERT-In",
+    "source": "Digital Safety Compass Handbook, page 5",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=5",
+    "verified_date": "2026-12-22",
+    "tags": "digital arrest police cbi custom courier parcel drugs aadhaar crime investigation video call arrest fine legal court impersonation पुलिस डिजिटल अरेस्ट गिरफ्तारी केस पार्सल जुर्माना dhamki police case",
+    "content": {
+      "English": "A caller who claims to be an authority and pressures you with threats or a supposed case may be impersonating officials. Stay calm and end the suspicious call. Do not pay a demanded settlement or reveal financial credentials; independently verify the alleged claim with an official authority.",
+      "Hindi": "कथित अधिकारी बनकर फोन पर केस या गिरफ्तारी की धमकी देने वाला व्यक्ति ठग हो सकता है। शांत रहें और संदिग्ध कॉल समाप्त करें। माँगे गए निपटारे की राशि या वित्तीय जानकारी न दें। सत्यापित सरकारी माध्यम से अलग से जाँच करें।",
+      "Hinglish": "Video call par police ya agency ban kar case aur arrest ki dhamki dena scam ka signal ho sakta hai. Shant raho, suspicious call end karo. Settlement ke naam par payment ya financial details mat do; official authority se alag se verify karo."
+    }
+  },
+  {
+    "id": "remote_support",
+    "title": "Remote access and fake technical support",
+    "publisher": "CERT-In",
+    "source": "Digital Safety Compass Handbook, page 13",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=13",
+    "verified_date": "2026-12-22",
+    "tags": "technical support remote access screen share anydesk teamviewer screen sharing computer virus pop up call install helpdesk रिमोट एक्सेस स्क्रीन शेयर वायरस ऐप तकनीकी सहायता screen dikhao remote control",
+    "content": {
+      "English": "A pop-up or unknown caller claiming your device has a problem should not be trusted blindly. Do not give remote-control access or passwords to unknown support staff. Close the suspicious interaction and contact a verified provider using independently obtained contact details.",
+      "Hindi": "डिवाइस में खराबी बताने वाले अनजान कॉल या पॉप-अप पर तुरंत भरोसा न करें। अजनबी सहायता कर्मी को रिमोट कंट्रोल या पासवर्ड न दें। बातचीत बंद कर सत्यापित कंपनी के आधिकारिक संपर्क से सहायता लें।",
+      "Hinglish": "Unknown tech-support caller ya virus popup ke pressure mein screen share, remote control ya password mat do. Interaction band karo aur verified company ke official support se khud contact karo."
+    }
+  },
+  {
+    "id": "phone",
+    "title": "Impersonation and service-blocking calls",
+    "publisher": "CERT-In",
+    "source": "Digital Safety Compass Handbook, page 9",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet25.pdf#page=9",
+    "verified_date": "2026-12-22",
+    "tags": "phone scam call telecom sim deactivate electricity bill bank suspend hacked update service stop scam caller डर कॉल बैंक सिम बंद बिजली सेवा कॉलर dhamki sim block phone call",
+    "content": {
+      "English": "Fraudulent callers may pretend to be a bank, telecom provider or service agency and create pressure about a problem with your account. Do not share personal or financial information or install an app at their direction. Verify the issue using the provider's official contact channel.",
+      "Hindi": "ठग बैंक, दूरसंचार या अन्य सेवा प्रदाता बनकर खाते में समस्या की बात कह सकते हैं। कॉल करने वाले को वित्तीय जानकारी न दें और उसके कहने पर ऐप न लगाएँ। असली सेवा प्रदाता के सत्यापित माध्यम से समस्या जाँचें।",
+      "Hinglish": "Bank, SIM ya service block ki dhamki dene wale caller par turant trust mat karo. Personal ya bank details mat do, unke kehne par app install mat karo. Provider ki official website/app se verify karo."
+    }
+  },
+  {
+    "id": "email",
+    "title": "Suspicious email attachments and sign-in security",
+    "publisher": "CERT-In",
+    "source": "Cyber Security Handbook, email security section",
+    "url": "https://www.cert-in.org.in/PDF/CSH_Booklet.pdf#page=7",
+    "verified_date": "2026-12-22",
+    "tags": "email attachment sender domain short url malware pdf invoice email security password mfa two factor 2fa authentication ईमेल अटैचमेंट पासवर्ड मल्टी फैक्टर सत्यापन file email attachment kholu",
+    "content": {
+      "English": "Inspect the sender's actual domain and independently confirm the message before opening unexpected files or links. Avoid suspicious attachments and unfamiliar shortened addresses. Use unique strong passwords and multifactor authentication for important accounts.",
+      "Hindi": "अनपेक्षित ईमेल के लिंक या फाइल खोलने से पहले असली भेजने वाले का डोमेन और संदेश की पुष्टि करें। संदिग्ध अटैचमेंट और छोटे किए गए अनजान लिंक से बचें। महत्वपूर्ण खातों में मजबूत अलग पासवर्ड और बहु-स्तरीय प्रमाणीकरण रखें।",
+      "Hinglish": "Unexpected email ya invoice PDF open karne se pehle sender ka actual domain verify karo. Suspicious attachments aur unknown shortened links avoid karo. Important accounts par unique strong passwords aur MFA enable rakho."
+    }
+  },
+  {
+    "id": "mobile",
+    "title": "Suspicious apps and device hygiene",
+    "publisher": "CERT-In",
+    "source": "Senior Citizen Cyber Security Booklet, mobile safety",
+    "url": "https://www.cert-in.org.in/PDF/Sr_Citizen_Cyber_Security_booklet.pdf#page=4",
+    "verified_date": "2026-12-22",
+    "tags": "apk app download install unknown permission mobile android ios whatsapp apk fake app sideload update security फोन मोबाइल एपीके ऐप इंस्टॉल डाउनलोड अनुमति unknown app install apk bheja",
+    "content": {
+      "English": "Obtain applications through official stores, review the permissions they request, and keep devices updated. An unexpected app file or forced update sent over chat should be treated cautiously. Protect the phone with a strong screen lock and do not disclose verification codes.",
+      "Hindi": "ऐप आधिकारिक स्टोर से लें, माँगी गई अनुमतियाँ जाँचें और फोन अपडेट रखें। चैट पर भेजी गई अनजान ऐप फाइल या जबरन अपडेट से सावधान रहें। स्क्रीन लॉक मजबूत रखें और सत्यापन कोड न बताएँ।",
+      "Hinglish": "WhatsApp se aayi unknown APK install mat karo. Official store se app lo, permissions check karo, phone updated rakho aur strong screen lock use karo. Verification code kisi ko mat do."
+    }
+  },
+  {
+    "id": "bank_report",
+    "title": "Unauthorized banking transaction",
+    "publisher": "RBI",
+    "source": "FAME 2024, electronic banking safety, printed page 25",
+    "url": "https://rbi.org.in/commonperson/images/FAME202426022024.pdf#page=31",
+    "verified_date": "2026-12-22",
+    "tags": "unauthorized transaction debit bank money deducted payment stolen card dispute fraud loss refund money account unauthorized withdrawal अनधिकृत लेनदेन पैसा कट गया बैंक धोखा paise kat gaye debit ho gaya account se",
+    "content": {
+      "English": "Notify your bank immediately through a verified channel if an unfamiliar or unauthorized transaction appears. Keep transaction alerts enabled so unexpected activity is noticed quickly. Never provide passwords or transaction codes to an unverified contact offering to recover the money.",
+      "Hindi": "खाते में अनधिकृत लेनदेन दिखे तो सत्यापित माध्यम से बैंक को तुरंत सूचित करें। लेनदेन अलर्ट चालू रखें। पैसा वापस दिलाने का दावा करने वाले अनजान व्यक्ति को पासवर्ड या कोड न दें।",
+      "Hinglish": "Agar account se bina permission paise kat gaye hain, bank ke verified channel par turant inform karo. Transaction alerts on rakho. Recovery ke naam par kisi stranger ko OTP/password mat do."
+    }
+  },
+  {
+    "id": "report",
+    "title": "Report cyber financial fraud in India",
+    "publisher": "I4C / Ministry of Home Affairs",
+    "source": "National Cyber Crime Reporting Portal",
+    "url": "https://www.cybercrime.gov.in/",
+    "verified_date": "2026-12-22",
+    "tags": "report scam cyber crime cybercrime helpline 1930 complaint financial fraud police portal victim money lost report number साइबर अपराध शिकायत हेल्पलाइन १९३० ठगी रिपोर्ट शिकायत दर्ज paisa chala gaya report kaha complaint",
+    "content": {
+      "English": "For financial cyber fraud in India, contact the national cyber fraud helpline 1930 promptly and use the National Cyber Crime Reporting Portal to file a complaint. Do not wait for an AI result before reporting suspected financial loss.",
+      "Hindi": "भारत में वित्तीय साइबर ठगी की तुरंत सूचना देने के लिए राष्ट्रीय हेल्पलाइन 1930 पर संपर्क करें और राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल पर शिकायत दर्ज करें। संदेह होने पर एआई परिणाम का इंतजार न करें।",
+      "Hinglish": "India mein financial cyber fraud ho to turant helpline 1930 par call karo aur National Cyber Crime Reporting Portal par complaint darj karo. AI result ka wait mat karo."
+    }
+  },
+  {
+    "id": "evidence",
+    "title": "Preserve evidence for an official cyber complaint",
+    "publisher": "I4C / Ministry of Home Affairs",
+    "source": "Cyber Crime Portal — complainant checklist",
+    "url": "https://cybercrime.gov.in/Webform/Crime_AuthoLogin.aspx",
+    "verified_date": "2026-12-22",
+    "tags": "evidence screenshot transaction reference utr id bank amount date time complaint document receipt proof chat preserve record सबूत स्क्रीनशॉट लेनदेन रसीद शिकायत प्रमाण तारीख saboot screenshot transaction id save",
+    "content": {
+      "English": "Record when the incident happened and preserve relevant transaction references, screenshots and communications for official reporting. Provide required information through the official complaint process. Do not upload personal ID, banking details or evidence containing private data to this prototype.",
+      "Hindi": "घटना का समय और प्रासंगिक लेनदेन संदर्भ, स्क्रीनशॉट व बातचीत आधिकारिक शिकायत के लिए सुरक्षित रखें। जरूरी जानकारी केवल आधिकारिक शिकायत प्रक्रिया में दें। निजी पहचान, बैंक विवरण या संवेदनशील सबूत इस प्रोटोटाइप में अपलोड न करें।",
+      "Hinglish": "Incident ka time, transaction reference, screenshots aur chats official complaint ke liye save rakho. Required details sirf verified complaint process mein do. Private ID, bank details ya sensitive evidence is prototype mein upload mat karo."
+    }
+  }
+]

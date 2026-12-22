@@ -1,0 +1,2 @@
+# Local loopback HTTP client; no remote LLM API.
+requests>=2.32,<3

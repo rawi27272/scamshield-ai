@@ -1,0 +1,102 @@
+{
+  "encoder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "encoder_revision": "8d6b950845285729817bf8e1af1861502c2fed0c",
+  "backend": "NumPy FP32 local BERT forward; SafeTensors weights",
+  "encoder_sha256": "eaa086f0ffee582aeb45b36e34cdd1fe2d6de2bef61f8a559a1bbc9bd955917b",
+  "tokenizer_sha256": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+  "dataset_sha256": "7d039a24a6083ed9ef0f806ebad56bbb976e3aeb8de05669173bfdc4996c239d",
+  "dataset": {
+    "original_rows": 5574,
+    "clean_unique_rows": 5135,
+    "removed_rows": 439,
+    "ham": 4517,
+    "spam": 618,
+    "train_rows": 3286,
+    "validation_rows": 822,
+    "test_rows": 1027,
+    "seed": 42
+  },
+  "metrics": {
+    "MiniLM + Logistic Regression": {
+      "validation": {
+        "accuracy": 0.9781021897810219,
+        "precision": 0.8785046728971962,
+        "recall": 0.9494949494949495,
+        "f1": 0.912621359223301,
+        "roc_auc": 0.9940623384606788,
+        "average_precision": 0.9737393045310893,
+        "confusion_matrix": [
+          [
+            710,
+            13
+          ],
+          [
+            5,
+            94
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9785783836416748,
+        "precision": 0.8923076923076924,
+        "recall": 0.9354838709677419,
+        "f1": 0.9133858267716536,
+        "roc_auc": 0.9960793769871039,
+        "average_precision": 0.9796948252616241,
+        "confusion_matrix": [
+          [
+            889,
+            14
+          ],
+          [
+            8,
+            116
+          ]
+        ]
+      }
+    },
+    "TF-IDF + Logistic Regression": {
+      "validation": {
+        "accuracy": 0.9781021897810219,
+        "precision": 0.8785046728971962,
+        "recall": 0.9494949494949495,
+        "f1": 0.912621359223301,
+        "roc_auc": 0.9922740545147184,
+        "average_precision": 0.9617336949704245,
+        "confusion_matrix": [
+          [
+            710,
+            13
+          ],
+          [
+            5,
+            94
+          ]
+        ]
+      },
+      "test": {
+        "accuracy": 0.9844206426484907,
+        "precision": 0.9426229508196722,
+        "recall": 0.9274193548387096,
+        "f1": 0.9349593495934959,
+        "roc_auc": 0.9929535955417426,
+        "average_precision": 0.9721678599336434,
+        "confusion_matrix": [
+          [
+            896,
+            7
+          ],
+          [
+            9,
+            115
+          ]
+        ]
+      }
+    }
+  },
+  "threshold": 0.5,
+  "training_scope": "Frozen encoder; train linear head on normalized English UCI SMS spam/ham labels.",
+  "language_scope": "Hindi and Hinglish cross-lingual transfer is experimental and not benchmarked here.",
+  "trained_utc": "2026-12-22T13:15:56.142999+00:00",
+  "elapsed_seconds": 124.1
+}
