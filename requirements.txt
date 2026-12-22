@@ -1,0 +1,12 @@
+streamlit==1.69.0
+scikit-learn==1.8.0
+pandas==2.2.3
+numpy==2.3.5
+plotly==7.2.0
+psycopg[binary]>=3.2,<4
+
+-r requirements-media.txt
+
+-r requirements-av.txt
+
+-r requirements-research.txt

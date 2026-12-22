@@ -1,0 +1,1 @@
+The developer has not yet selected an open-source license for the application code. Public repository visibility does not itself grant an open-source license. Review and select appropriate license terms before public distribution. The bundled UCI dataset has its own CC BY 4.0 attribution terms (see data/SOURCE.md).

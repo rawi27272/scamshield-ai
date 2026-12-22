@@ -1,0 +1,3 @@
+# CPU OCR and PDF text and embedded-image extraction; no separate Tesseract or GPU required.
+rapidocr-onnxruntime==1.4.4
+pypdf==6.21.4

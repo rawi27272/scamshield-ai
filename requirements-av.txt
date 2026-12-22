@@ -1,0 +1,2 @@
+# CPU inference and local media decoding; no standalone FFmpeg installation.
+faster-whisper==1.2.1
